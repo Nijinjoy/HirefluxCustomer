@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   View,
+  TextStyle,
   ViewStyle,
 } from 'react-native';
 import { colors, fonts, gradients } from '../theme';
@@ -24,6 +25,7 @@ type Props = {
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
   testID?: string;
 };
 
@@ -38,6 +40,7 @@ export function Button({
   leftIcon,
   rightIcon,
   style,
+  labelStyle,
   testID,
 }: Props) {
   const isDisabled = disabled || loading;
@@ -66,7 +69,12 @@ export function Button({
         <View style={styles.content}>
           {leftIcon}
           <Text
-            style={[styles.label, labelSizes[size], labelColors[variant]]}
+            style={[
+              styles.label,
+              labelSizes[size],
+              labelColors[variant],
+              labelStyle,
+            ]}
             numberOfLines={1}
           >
             {title}

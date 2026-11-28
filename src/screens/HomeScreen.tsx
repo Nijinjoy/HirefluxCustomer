@@ -2,7 +2,11 @@ import { StatusBar, StyleSheet, Text, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme';
 
-export function HomeScreen() {
+type Props = {
+  name?: string;
+};
+
+export function HomeScreen({ name }: Props) {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
@@ -19,7 +23,7 @@ export function HomeScreen() {
           { color: isDarkMode ? colors.white : colors.black },
         ]}
       >
-        Hello World
+        {name ? `Hello, ${name}` : 'Hello World'}
       </Text>
     </SafeAreaView>
   );
