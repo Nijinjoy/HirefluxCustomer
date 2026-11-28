@@ -11,7 +11,7 @@ type Props = {
 const AVATAR_SIZE = 52;
 
 export function ConversationItem({ conversation, onPress }: Props) {
-  const { name, lastMessage, time, unread, online, fromMe } = conversation;
+  const { name, lastMessage, time, unread, fromMe } = conversation;
   const hasUnread = unread > 0;
 
   return (
@@ -23,10 +23,7 @@ export function ConversationItem({ conversation, onPress }: Props) {
       }${lastMessage}`}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <View>
-        <Avatar name={name} size={AVATAR_SIZE} />
-        {online && <View style={styles.online} />}
-      </View>
+      <Avatar name={name} size={AVATAR_SIZE} />
 
       <View style={styles.body}>
         <View style={styles.topLine}>
@@ -66,17 +63,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     backgroundColor: colors.tealSoft,
-  },
-  online: {
-    position: 'absolute',
-    right: 1,
-    bottom: 1,
-    width: 14,
-    height: 14,
-    borderRadius: 7,
-    borderWidth: 2.5,
-    borderColor: colors.white,
-    backgroundColor: colors.success,
   },
   body: {
     flex: 1,

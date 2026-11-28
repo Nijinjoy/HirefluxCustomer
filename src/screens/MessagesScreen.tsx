@@ -10,12 +10,17 @@ import {
 } from '../components';
 import { MOCK_CONVERSATIONS } from '../services/messages';
 import { colors, fonts } from '../theme';
+import type { Conversation } from '../types/conversation';
 import {
   filterConversations,
   type ConversationFilter,
 } from '../utils/conversations';
 
-export function MessagesScreen() {
+type Props = {
+  onOpenChat: (conversation: Conversation) => void;
+};
+
+export function MessagesScreen({ onOpenChat }: Props) {
   const insets = useSafeAreaInsets();
   const tabBarSpace = useFloatingTabBarSpace();
   const [query, setQuery] = useState('');
@@ -64,7 +69,9 @@ export function MessagesScreen() {
       <FlatList
         data={conversations}
         keyExtractor={item => item.id}
-        renderItem={({ item }) => <ConversationItem conversation={item} />}
+        renderItem={({ item }) => (
+          <ConversationItem conversation={item} onPress={onOpenChat} />
+        )}
         ItemSeparatorComponent={Divider}
         ListHeaderComponent={header}
         ListEmptyComponent={

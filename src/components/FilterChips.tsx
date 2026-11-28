@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tealDeep,
   },
   pressed: {
-    opacity: 0.75,
+    transform: [{ scale: 0.96 }],
   },
   label: {
     fontSize: 14,

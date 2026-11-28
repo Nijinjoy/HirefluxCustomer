@@ -1,4 +1,9 @@
-export { DashboardTabs } from './DashboardTabs';
+export { MainTabs } from './MainTabs';
 export { RootNavigator } from './RootNavigator';
-export { DASHBOARD_TABS, INITIAL_ROUTE, INITIAL_TAB } from './routes';
-export type { RouteName, TabName } from './routes';
+export { MAIN_TABS } from './tabs';
+export type { TabName } from './tabs';
+export type {
+  MainTabParamList,
+  RootStackParamList,
+  RootStackScreenProps,
+} from './types';
