@@ -1,4 +1,8 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Hireflux Customer
+
+Hireflux Customer is a React Native mobile application that connects customers with skilled and unskilled workers across India. Users can discover local service providers, search workers by skill and location, post job requirements, request hiring services, manage bookings, and communicate with workers through a seamless digital platform.
+
+This project was bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 

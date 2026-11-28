@@ -3,6 +3,16 @@ import React_RCTAppDelegate
 import ReactAppDependencyProvider
 import UIKit
 
+// Workaround: React Native's codegen lists its internal test module
+// "SampleTurboModule" as requiring main-queue setup, but that module is not
+// linked into apps, so startup logs "Unable to find module for SampleTurboModule".
+// Remove this once the upstream codegen stops emitting it.
+final class AppDependencyProvider: RCTAppDependencyProvider {
+  override func unstableModulesRequiringMainQueueSetup() -> [String] {
+    super.unstableModulesRequiringMainQueueSetup().filter { $0 != "SampleTurboModule" }
+  }
+}
+
 class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate {
   var window: UIWindow?
   var reactNativeFactory: RCTReactNativeFactory?
@@ -16,7 +26,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
       return
     }
 
-    dependencyProvider = RCTAppDependencyProvider()
+    dependencyProvider = AppDependencyProvider()
     reactNativeFactory = RCTReactNativeFactory(delegate: self)
     window = UIWindow(windowScene: windowScene)
     

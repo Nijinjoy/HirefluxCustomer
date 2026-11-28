@@ -9,10 +9,15 @@
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-Hireflux.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-Hireflux.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2529E469F7ADA3898FD3B21B /* Manrope-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EECD66233A6EAD37F25849BA /* Manrope-Regular.ttf */; };
 		3F2BCB09E3899BF5BB216156 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		4B9071EAEC075CA6BC5A8576 /* Manrope-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F68FF0518F2BBA9F2A48822B /* Manrope-Bold.ttf */; };
+		53BAD166289E2412A305418D /* Manrope-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D76F0E5FCB3B2BDF2655B3B4 /* Manrope-Medium.ttf */; };
+		6584CB9B79341B228B905B5E /* Manrope-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 815778E933CBBCF9BEFFEE9D /* Manrope-ExtraBold.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		F76609E025BDB6C87F116608 /* Manrope-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D04576E72F1D84ED3936A4A6 /* Manrope-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,8 +30,13 @@
 		5DCACB8F33CDC322A6C60F78 /* libPods-Hireflux.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Hireflux.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Hireflux/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Hireflux/SceneDelegate.swift; sourceTree = "<group>"; };
+		815778E933CBBCF9BEFFEE9D /* Manrope-ExtraBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Manrope-ExtraBold.ttf"; path = "../src/assets/fonts/Manrope-ExtraBold.ttf"; sourceTree = SOURCE_ROOT; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Hireflux/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		D04576E72F1D84ED3936A4A6 /* Manrope-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Manrope-SemiBold.ttf"; path = "../src/assets/fonts/Manrope-SemiBold.ttf"; sourceTree = SOURCE_ROOT; };
+		D76F0E5FCB3B2BDF2655B3B4 /* Manrope-Medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Manrope-Medium.ttf"; path = "../src/assets/fonts/Manrope-Medium.ttf"; sourceTree = SOURCE_ROOT; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		EECD66233A6EAD37F25849BA /* Manrope-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Manrope-Regular.ttf"; path = "../src/assets/fonts/Manrope-Regular.ttf"; sourceTree = SOURCE_ROOT; };
+		F68FF0518F2BBA9F2A48822B /* Manrope-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Manrope-Bold.ttf"; path = "../src/assets/fonts/Manrope-Bold.ttf"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +73,14 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		79D92F276A93C932B4C5DFAA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FA4EB41D65F0DDADA6A15880 /* Fonts */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -78,6 +96,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				79D92F276A93C932B4C5DFAA /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -99,6 +118,18 @@
 				5709B34CF0A7D63546082F79 /* Pods-Hireflux.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		FA4EB41D65F0DDADA6A15880 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				EECD66233A6EAD37F25849BA /* Manrope-Regular.ttf */,
+				D76F0E5FCB3B2BDF2655B3B4 /* Manrope-Medium.ttf */,
+				D04576E72F1D84ED3936A4A6 /* Manrope-SemiBold.ttf */,
+				F68FF0518F2BBA9F2A48822B /* Manrope-Bold.ttf */,
+				815778E933CBBCF9BEFFEE9D /* Manrope-ExtraBold.ttf */,
+			);
+			name = Fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -164,6 +195,11 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3F2BCB09E3899BF5BB216156 /* PrivacyInfo.xcprivacy in Resources */,
+				2529E469F7ADA3898FD3B21B /* Manrope-Regular.ttf in Resources */,
+				53BAD166289E2412A305418D /* Manrope-Medium.ttf in Resources */,
+				F76609E025BDB6C87F116608 /* Manrope-SemiBold.ttf in Resources */,
+				4B9071EAEC075CA6BC5A8576 /* Manrope-Bold.ttf in Resources */,
+				6584CB9B79341B228B905B5E /* Manrope-ExtraBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
