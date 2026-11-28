@@ -1,3 +1,4 @@
+export { DashboardTabs } from './DashboardTabs';
 export { RootNavigator } from './RootNavigator';
-export { INITIAL_ROUTE } from './routes';
-export type { RouteName } from './routes';
+export { DASHBOARD_TABS, INITIAL_ROUTE, INITIAL_TAB } from './routes';
+export type { RouteName, TabName } from './routes';

@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 import {
-  HomeScreen,
   NameScreen,
   OtpScreen,
   RegisterScreen,
   SplashScreen,
   WelcomeScreen,
 } from '../screens';
+import { DashboardTabs } from './DashboardTabs';
 import { INITIAL_ROUTE, type RouteName } from './routes';
 
 export function RootNavigator() {
@@ -24,14 +24,12 @@ export function RootNavigator() {
   const handleResend = useCallback(() => {}, []);
   const handleNameSubmit = useCallback((value: string) => {
     setName(value);
-    setRoute('home');
+    setRoute('dashboard');
   }, []);
 
   switch (route) {
     case 'splash':
-      // No onFinish: the app stays on the splash screen.
-      // Pass onFinish={goToWelcome} to continue to Welcome again.
-      return <SplashScreen />;
+      return <SplashScreen onFinish={goToWelcome} />;
     case 'welcome':
       return <WelcomeScreen onContinue={goToRegister} />;
     case 'register':
@@ -50,7 +48,7 @@ export function RootNavigator() {
       );
     case 'name':
       return <NameScreen onSubmit={handleNameSubmit} />;
-    case 'home':
-      return <HomeScreen name={name} />;
+    case 'dashboard':
+      return <DashboardTabs name={name} />;
   }
 }

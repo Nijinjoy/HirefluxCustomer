@@ -66,13 +66,13 @@ export function RegisterScreen({ onBack, onSubmit }: Props) {
           />
         </View>
 
-        <View style={styles.spacer} />
-
-        <Button
-          title="Send OTP"
-          onPress={handleSubmit}
-          disabled={!isComplete}
-        />
+        <View style={styles.action}>
+          <Button
+            title="Send OTP"
+            onPress={handleSubmit}
+            disabled={!isComplete}
+          />
+        </View>
         <Text style={styles.terms}>
           By continuing, you agree to our <Text style={styles.link}>Terms</Text>{' '}
           and <Text style={styles.link}>Privacy Policy</Text>.
@@ -108,8 +108,8 @@ const styles = StyleSheet.create({
   field: {
     marginTop: 40,
   },
-  spacer: {
-    flex: 1,
+  action: {
+    marginTop: 24,
   },
   terms: {
     marginTop: 14,

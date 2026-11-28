@@ -1,6 +1,10 @@
+export { BookingsScreen } from './BookingsScreen';
+export { ExploreScreen } from './ExploreScreen';
 export { HomeScreen } from './HomeScreen';
+export { MessagesScreen } from './MessagesScreen';
 export { NameScreen } from './NameScreen';
 export { OtpScreen } from './OtpScreen';
+export { ProfileScreen } from './ProfileScreen';
 export { RegisterScreen } from './RegisterScreen';
 export { SplashScreen } from './SplashScreen';
 export { WelcomeScreen } from './WelcomeScreen';
