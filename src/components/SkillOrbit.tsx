@@ -2,14 +2,12 @@ import { useEffect, useRef } from 'react';
 import {
   Animated,
   Easing,
-  Image,
   StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native';
-import { splashMark } from '../assets/images';
-import { colors, gradients } from '../theme';
+import { colors, fonts, gradients } from '../theme';
 
 const INNER_SKILLS = ['🔧', '💡', '🪚', '🖌️', '🧹', '🧱'];
 const OUTER_SKILLS = [
@@ -148,11 +146,13 @@ export function SkillOrbit() {
           },
         ]}
       >
-        <Image
-          source={splashMark}
-          style={{ width: hubSize * 0.58, height: hubSize * 0.58 }}
-          accessibilityIgnoresInvertColors
-        />
+        <Text
+          style={[styles.hubBrand, { fontSize: hubSize * 0.18 }]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          Hire<Text style={styles.hubBrandAccent}>flux</Text>
+        </Text>
       </View>
     </View>
   );
@@ -189,5 +189,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tealMid,
     backgroundImage: gradients.splash,
     boxShadow: '0px 10px 24px rgba(6, 81, 79, 0.35)',
+  },
+  hubBrand: {
+    fontFamily: fonts.extraBold,
+    color: colors.white,
+    letterSpacing: 0.2,
+  },
+  hubBrandAccent: {
+    color: colors.accent,
   },
 });

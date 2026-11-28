@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react';
 import {
   Animated,
-  Image,
   StatusBar,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
-import { splashMark } from '../assets/images';
 import { colors, fonts, gradients } from '../theme';
 
 const SPLASH_DURATION_MS = 2000;
@@ -44,11 +42,6 @@ export function SplashScreen({ onFinish }: Props) {
       <Animated.View
         style={[styles.content, { opacity, transform: [{ scale }] }]}
       >
-        <Image
-          source={splashMark}
-          style={styles.mark}
-          accessibilityIgnoresInvertColors
-        />
         <Text style={styles.title} accessibilityRole="header">
           Hire<Text style={styles.titleAccent}>flux</Text>
         </Text>
@@ -69,12 +62,7 @@ const styles = StyleSheet.create({
   content: {
     alignItems: 'center',
   },
-  mark: {
-    width: 130,
-    height: 130,
-  },
   title: {
-    marginTop: 10,
     fontSize: 40,
     fontFamily: fonts.extraBold,
     letterSpacing: 0.5,
