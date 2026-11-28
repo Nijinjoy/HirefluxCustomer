@@ -50,7 +50,7 @@ export function ChatScreen({ conversation, onBack }: Props) {
 
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <BackButton onPress={onBack} />
-        <Avatar name={conversation.name} size={42} />
+        <Avatar name={conversation.name} size={42} photo={conversation.photo} />
         <View style={styles.headerText}>
           <Text
             style={styles.name}

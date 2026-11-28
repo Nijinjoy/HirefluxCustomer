@@ -21,7 +21,7 @@ export function WorkerCard({ worker, onViewProfile, onBook }: Props) {
     <View style={styles.card}>
       <View style={styles.top}>
         <View>
-          <Avatar name={name} size={AVATAR_SIZE} />
+          <Avatar name={name} size={AVATAR_SIZE} photo={worker.photo} />
           {worker.verified && (
             <View style={styles.verified} accessibilityLabel="Verified">
               <Icon

@@ -105,6 +105,7 @@ function findConversation(
       unread: 0,
       online: false,
       fromMe: false,
+      photo: worker.photo,
     }
   );
 }

@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from 'react-native';
+
 export type Conversation = {
   id: string;
   name: string;
@@ -7,4 +9,5 @@ export type Conversation = {
   unread: number;
   online: boolean;
   fromMe: boolean;
+  photo?: ImageSourcePropType;
 };

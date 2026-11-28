@@ -1,3 +1,4 @@
+import { WORKER_PHOTOS } from '../../assets/images';
 import type { ServiceCategory } from '../../types/service';
 import type { Worker } from '../../types/worker';
 
@@ -11,7 +12,7 @@ export const MOST_BOOKED_SERVICES: ServiceCategory[] = [
   { id: 'cook', label: 'Cook', emoji: '🍳' },
 ];
 
-export const ALL_WORKERS: Worker[] = [
+const WORKERS: Omit<Worker, 'photo'>[] = [
   {
     id: 'w1',
     name: 'Ramesh Kumar',
@@ -125,5 +126,10 @@ export const ALL_WORKERS: Worker[] = [
       'Electrician for quick repairs and new wiring. Available for same-day visits across the city.',
   },
 ];
+
+export const ALL_WORKERS: Worker[] = WORKERS.map(worker => ({
+  ...worker,
+  photo: WORKER_PHOTOS[worker.id],
+}));
 
 export const POPULAR_WORKERS = ALL_WORKERS.slice(0, 4);

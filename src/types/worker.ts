@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from 'react-native';
+
 export type Worker = {
   id: string;
   name: string;
@@ -10,4 +12,5 @@ export type Worker = {
   verified: boolean;
   location: string;
   about: string;
+  photo?: ImageSourcePropType;
 };

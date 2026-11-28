@@ -23,7 +23,7 @@ export function ConversationItem({ conversation, onPress }: Props) {
       }${lastMessage}`}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Avatar name={name} size={AVATAR_SIZE} />
+      <Avatar name={name} size={AVATAR_SIZE} photo={conversation.photo} />
 
       <View style={styles.body}>
         <View style={styles.topLine}>

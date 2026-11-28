@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import {
+  Image,
   Pressable,
   ScrollView,
   StatusBar,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,6 +24,7 @@ type Props = {
 };
 
 const HERO_HEIGHT = 300;
+const SHEET_OVERLAP = 24;
 const UNIT_TEXT = {
   visit: 'per visit',
   day: 'per day',
@@ -36,6 +39,10 @@ export function WorkerProfileScreen({
   onBook,
 }: Props) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const heroHeight = worker.photo
+    ? width + SHEET_OVERLAP
+    : HERO_HEIGHT + insets.top;
   const [saved, setSaved] = useState(false);
 
   const emoji =
@@ -49,8 +56,19 @@ export function WorkerProfileScreen({
         contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}
         showsVerticalScrollIndicator={false}
       >
-        <View style={[styles.hero, { height: HERO_HEIGHT + insets.top }]}>
-          <View style={styles.heroGlow} />
+        <View style={[styles.hero, { height: heroHeight }]}>
+          {worker.photo ? (
+            <Image
+              source={worker.photo}
+              style={[styles.heroPhoto, { width, height: width }]}
+              resizeMode="cover"
+              accessibilityRole="image"
+              accessibilityLabel={`Photo of ${worker.name}`}
+              accessibilityIgnoresInvertColors
+            />
+          ) : (
+            <View style={styles.heroGlow} />
+          )}
           <View style={[styles.heroBar, { paddingTop: insets.top + 8 }]}>
             <BackButton onPress={onBack} variant="outline" />
             <Pressable
@@ -70,10 +88,17 @@ export function WorkerProfileScreen({
               />
             </Pressable>
           </View>
-          <View style={styles.heroAvatar}>
-            <Avatar name={worker.name} size={150} />
+          <View
+            style={worker.photo ? styles.heroPhotoFooter : styles.heroAvatar}
+          >
+            {!worker.photo && <Avatar name={worker.name} size={150} />}
             {worker.verified && (
-              <View style={styles.verified}>
+              <View
+                style={[
+                  styles.verified,
+                  !!worker.photo && styles.verifiedOnPhoto,
+                ]}
+              >
                 <Icon
                   name="check"
                   color={colors.white}
@@ -207,6 +232,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingBottom: 24,
   },
+  heroPhoto: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+  heroPhotoFooter: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+    paddingBottom: SHEET_OVERLAP + 16,
+  },
+  verifiedOnPhoto: {
+    marginTop: 0,
+  },
   verified: {
     marginTop: -16,
     flexDirection: 'row',
@@ -225,7 +265,7 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   sheet: {
-    marginTop: -24,
+    marginTop: -SHEET_OVERLAP,
     paddingHorizontal: 20,
     paddingTop: 24,
     borderTopLeftRadius: 28,

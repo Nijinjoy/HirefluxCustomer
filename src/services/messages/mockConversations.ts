@@ -1,8 +1,10 @@
+import { WORKER_PHOTOS } from '../../assets/images';
 import type { Conversation } from '../../types/conversation';
 
-export const MOCK_CONVERSATIONS: Conversation[] = [
+const CONVERSATIONS: (Omit<Conversation, 'photo'> & { workerId: string })[] = [
   {
     id: '1',
+    workerId: 'w1',
     name: 'Ramesh Kumar',
     trade: 'Plumber',
     lastMessage: "I'll reach your place by 4 PM with the parts.",
@@ -13,6 +15,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: '2',
+    workerId: 'w3',
     name: 'Anita Sharma',
     trade: 'House cleaner',
     lastMessage: 'Sure, Saturday morning works for me.',
@@ -23,6 +26,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: '3',
+    workerId: 'w2',
     name: 'Suresh Electricals',
     trade: 'Electrician',
     lastMessage: 'Can you send a photo of the switchboard?',
@@ -33,6 +37,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: '4',
+    workerId: 'w6',
     name: 'Priya Nair',
     trade: 'Cook',
     lastMessage: 'Thank you! See you tomorrow.',
@@ -43,6 +48,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: '5',
+    workerId: 'w5',
     name: 'Mohammed Irfan',
     trade: 'Carpenter',
     lastMessage: 'The wardrobe frame is ready for polishing.',
@@ -53,6 +59,7 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
   },
   {
     id: '6',
+    workerId: 'w4',
     name: 'Lakshmi Devi',
     trade: 'Painter',
     lastMessage: 'What colour do you want for the bedroom?',
@@ -62,3 +69,10 @@ export const MOCK_CONVERSATIONS: Conversation[] = [
     fromMe: false,
   },
 ];
+
+export const MOCK_CONVERSATIONS: Conversation[] = CONVERSATIONS.map(
+  ({ workerId, ...conversation }) => ({
+    ...conversation,
+    photo: WORKER_PHOTOS[workerId],
+  }),
+);
