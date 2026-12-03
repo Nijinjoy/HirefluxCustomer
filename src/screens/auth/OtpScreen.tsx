@@ -9,11 +9,11 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BackButton, Button, OtpInput } from '../components';
-import { useCountdown } from '../hooks';
-import { colors, fonts } from '../theme';
-import { COUNTRY_CODE, formatPhone } from '../utils/phone';
-import { formatCountdown } from '../utils/time';
+import { BackButton, Button, OtpInput } from '../../components';
+import { useCountdown } from '../../hooks';
+import { colors, fonts } from '../../theme';
+import { COUNTRY_CODE, formatPhone } from '../../utils/phone';
+import { formatCountdown } from '../../utils/time';
 
 const OTP_LENGTH = 6;
 const RESEND_SECONDS = 30;

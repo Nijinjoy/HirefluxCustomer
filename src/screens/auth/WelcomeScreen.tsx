@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Animated, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, SkillOrbit } from '../components';
-import { colors, fonts } from '../theme';
+import { Button, SkillOrbit } from '../../components';
+import { colors, fonts } from '../../theme';
 
 type Props = {
   onContinue: () => void;
@@ -47,7 +47,7 @@ export function WelcomeScreen({ onContinue }: Props) {
         <SkillOrbit />
       </Animated.View>
 
-      <View>
+      <View style={styles.bottom}>
         <Text style={styles.title} accessibilityRole="header">
           Every skill you need,{'\n'}
           <Text style={styles.titleAccent}>one tap away</Text>
@@ -56,9 +56,8 @@ export function WelcomeScreen({ onContinue }: Props) {
           From skilled tradespeople to daily helpers, find any kind of worker
           near you, anywhere in India.
         </Text>
+        <Button title="Continue" onPress={onContinue} style={styles.button} />
       </View>
-
-      <Button title="Continue" onPress={onContinue} />
     </View>
   );
 }
@@ -78,6 +77,9 @@ const styles = StyleSheet.create({
   brandAccent: {
     color: colors.accent,
   },
+  bottom: {
+    width: '100%',
+  },
   title: {
     fontSize: 30,
     lineHeight: 38,
@@ -93,5 +95,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     lineHeight: 22,
     color: colors.textSecondary,
+  },
+  button: {
+    marginTop: 28,
   },
 });

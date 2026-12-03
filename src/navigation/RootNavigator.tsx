@@ -7,14 +7,20 @@ import {
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useUser } from '../providers';
 import {
+  AddressesScreen,
+  BookingsScreen,
   ChatScreen,
   NameScreen,
   OtpScreen,
-  WorkerProfileScreen,
+  PersonalInfoScreen,
   PopularServicesScreen,
   RegisterScreen,
+  ReviewsScreen,
+  SettingsScreen,
   SplashScreen,
+  SupportScreen,
   WelcomeScreen,
+  WorkerProfileScreen,
 } from '../screens';
 import { ALL_WORKERS } from '../services/home';
 import { MOCK_CONVERSATIONS } from '../services/messages';
@@ -150,6 +156,47 @@ function WorkerProfileRoute({
   );
 }
 
+function BookingsRoute({ navigation }: RootStackScreenProps<'Bookings'>) {
+  return (
+    <BookingsScreen
+      onBack={navigation.goBack}
+      onMessage={workerId => navigation.navigate('Chat', { workerId })}
+      onViewWorker={workerId =>
+        navigation.navigate('WorkerProfile', { workerId })
+      }
+    />
+  );
+}
+
+function PersonalInfoRoute({
+  navigation,
+}: RootStackScreenProps<'PersonalInfo'>) {
+  return <PersonalInfoScreen onBack={navigation.goBack} />;
+}
+
+function AddressesRoute({ navigation }: RootStackScreenProps<'Addresses'>) {
+  return <AddressesScreen onBack={navigation.goBack} />;
+}
+
+function ReviewsRoute({ navigation }: RootStackScreenProps<'Reviews'>) {
+  return (
+    <ReviewsScreen
+      onBack={navigation.goBack}
+      onViewWorker={workerId =>
+        navigation.navigate('WorkerProfile', { workerId })
+      }
+    />
+  );
+}
+
+function SupportRoute({ navigation }: RootStackScreenProps<'Support'>) {
+  return <SupportScreen onBack={navigation.goBack} />;
+}
+
+function SettingsRoute({ navigation }: RootStackScreenProps<'Settings'>) {
+  return <SettingsScreen onBack={navigation.goBack} />;
+}
+
 export function RootNavigator() {
   return (
     <NavigationContainer theme={navigationTheme}>
@@ -181,6 +228,12 @@ export function RootNavigator() {
         <Stack.Screen name="Chat" component={ChatRoute} />
         <Stack.Screen name="PopularServices" component={PopularServicesRoute} />
         <Stack.Screen name="WorkerProfile" component={WorkerProfileRoute} />
+        <Stack.Screen name="Bookings" component={BookingsRoute} />
+        <Stack.Screen name="PersonalInfo" component={PersonalInfoRoute} />
+        <Stack.Screen name="Addresses" component={AddressesRoute} />
+        <Stack.Screen name="Reviews" component={ReviewsRoute} />
+        <Stack.Screen name="Support" component={SupportRoute} />
+        <Stack.Screen name="Settings" component={SettingsRoute} />
       </Stack.Navigator>
     </NavigationContainer>
   );

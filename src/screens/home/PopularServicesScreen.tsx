@@ -13,15 +13,15 @@ import {
   FilterChips,
   WorkerCard,
   type FilterChip,
-} from '../components';
-import { ALL_WORKERS } from '../services/home';
-import { colors, fonts } from '../theme';
-import type { Worker } from '../types/worker';
+} from '../../components';
+import { ALL_WORKERS } from '../../services/home';
+import { colors, fonts } from '../../theme';
+import type { Worker } from '../../types/worker';
 import {
   ALL_CATEGORIES,
   filterWorkersByCategory,
   getWorkerCategories,
-} from '../utils/workers';
+} from '../../utils/workers';
 
 type Props = {
   initialCategory?: string;

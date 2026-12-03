@@ -3,8 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 export type MainTabParamList = {
   Home: undefined;
-  Explore: undefined;
-  Bookings: undefined;
+  PostJob: undefined;
   Messages: undefined;
   Profile: undefined;
 };
@@ -19,6 +18,12 @@ export type RootStackParamList = {
   Chat: { conversationId: string } | { workerId: string };
   WorkerProfile: { workerId: string };
   PopularServices: { category?: string } | undefined;
+  Bookings: undefined;
+  PersonalInfo: undefined;
+  Addresses: undefined;
+  Reviews: undefined;
+  Support: undefined;
+  Settings: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

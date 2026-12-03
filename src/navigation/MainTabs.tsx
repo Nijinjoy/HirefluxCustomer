@@ -5,12 +5,11 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { FloatingTabBar } from '../components';
 import { colors } from '../theme';
-import { useUser } from '../providers';
+import { useAccount } from '../providers';
 import {
-  BookingsScreen,
-  ExploreScreen,
   HomeScreen,
   MessagesScreen,
+  PostJobScreen,
   ProfileScreen,
 } from '../screens';
 import { MAIN_TABS, type TabName } from './tabs';
@@ -35,11 +34,14 @@ function renderTabBar({ state, navigation }: BottomTabBarProps) {
 }
 
 function HomeTab() {
-  const { name } = useUser();
+  const { addresses } = useAccount();
   const navigation = useNavigation();
+  const current = addresses.find(a => a.isDefault) ?? addresses[0];
   return (
     <HomeScreen
-      name={name}
+      locationLabel={current?.label}
+      locationText={current?.line}
+      onLocationPress={() => navigation.navigate('Addresses')}
       onViewAllServices={category =>
         navigation.navigate('PopularServices', { category })
       }
@@ -61,14 +63,18 @@ function MessagesTab() {
   );
 }
 
+function ProfileTab() {
+  const navigation = useNavigation();
+  return <ProfileScreen onOpen={section => navigation.navigate(section)} />;
+}
+
 export function MainTabs() {
   return (
     <Tab.Navigator tabBar={renderTabBar} screenOptions={TAB_SCREEN_OPTIONS}>
       <Tab.Screen name="Home" component={HomeTab} />
-      <Tab.Screen name="Explore" component={ExploreScreen} />
-      <Tab.Screen name="Bookings" component={BookingsScreen} />
+      <Tab.Screen name="PostJob" component={PostJobScreen} />
       <Tab.Screen name="Messages" component={MessagesTab} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen name="Profile" component={ProfileTab} />
     </Tab.Navigator>
   );
 }

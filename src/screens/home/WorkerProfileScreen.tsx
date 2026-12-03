@@ -10,11 +10,17 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Avatar, BackButton, Button, Icon, SectionHeader } from '../components';
-import { MOST_BOOKED_SERVICES } from '../services/home';
-import { colors, fonts } from '../theme';
-import type { Worker } from '../types/worker';
-import { formatPrice } from '../utils/price';
+import {
+  Avatar,
+  BackButton,
+  Button,
+  Icon,
+  SectionHeader,
+} from '../../components';
+import { MOST_BOOKED_SERVICES } from '../../services/home';
+import { colors, fonts } from '../../theme';
+import type { Worker } from '../../types/worker';
+import { formatPrice } from '../../utils/price';
 
 type Props = {
   worker: Worker;

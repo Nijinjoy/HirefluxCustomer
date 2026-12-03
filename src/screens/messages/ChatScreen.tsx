@@ -9,12 +9,12 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Avatar, BackButton, ChatInput, MessageBubble } from '../components';
-import { getMockMessages } from '../services/messages';
-import { colors, fonts } from '../theme';
-import type { Conversation } from '../types/conversation';
-import type { ChatMessage } from '../types/message';
-import { formatClockTime } from '../utils/time';
+import { Avatar, BackButton, ChatInput, MessageBubble } from '../../components';
+import { getMockMessages } from '../../services/messages';
+import { colors, fonts } from '../../theme';
+import type { Conversation } from '../../types/conversation';
+import type { ChatMessage } from '../../types/message';
+import { formatClockTime } from '../../utils/time';
 
 type Props = {
   conversation: Conversation;

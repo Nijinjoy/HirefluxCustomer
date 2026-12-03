@@ -11,24 +11,28 @@ import {
   ServiceGrid,
   WorkerCard,
   useFloatingTabBarSpace,
-} from '../components';
+} from '../../components';
 import {
   ALL_WORKERS,
   MOST_BOOKED_SERVICES,
   POPULAR_WORKERS,
-} from '../services/home';
-import { colors, fonts } from '../theme';
-import type { Worker } from '../types/worker';
-import { filterWorkers } from '../utils/workers';
+} from '../../services/home';
+import { colors, fonts } from '../../theme';
+import type { Worker } from '../../types/worker';
+import { filterWorkers } from '../../utils/workers';
 
 type Props = {
-  name?: string;
+  locationLabel?: string;
+  locationText?: string;
+  onLocationPress?: () => void;
   onViewAllServices: (category?: string) => void;
   onViewProfile: (worker: Worker) => void;
 };
 
 export function HomeScreen({
-  name = '',
+  locationLabel,
+  locationText,
+  onLocationPress,
   onViewAllServices,
   onViewProfile,
 }: Props) {
@@ -46,7 +50,12 @@ export function HomeScreen({
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
       <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
-        <HomeHeader name={name} notificationCount={2} />
+        <HomeHeader
+          locationLabel={locationLabel}
+          locationText={locationText}
+          onLocationPress={onLocationPress}
+          notificationCount={2}
+        />
       </View>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingBottom: tabBarSpace }]}

@@ -1,1 +1,7 @@
-export { APP_VERSION } from './app';
+export {
+  APP_VERSION,
+  PRIVACY_POLICY_URL,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+  TERMS_URL,
+} from './app';

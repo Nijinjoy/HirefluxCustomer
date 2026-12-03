@@ -9,25 +9,46 @@ import {
 } from 'react-native';
 import { colors, fonts, gradients } from '../theme';
 
-const INNER_SKILLS = ['🔧', '💡', '🪚', '🖌️', '🧹', '🧱'];
-const OUTER_SKILLS = [
-  '👨‍🏭',
-  '🌿',
-  '💪',
-  '🚗',
-  '🍳',
-  '❄️',
-  '🔒',
-  '📚',
-  '🧺',
-  '🚚',
+type OrbitWorker = {
+  /** A person in the work uniform of their trade. */
+  emoji: string;
+  trade: string;
+};
+
+// Medium (🏽) and medium-dark (🏾) skin tones, mixed genders.
+const INNER_WORKERS: OrbitWorker[] = [
+  { emoji: '👷🏽‍♂️', trade: 'construction worker' },
+  { emoji: '👨🏾‍🔧', trade: 'plumber' },
+  { emoji: '👩🏽‍🍳', trade: 'cook' },
+  { emoji: '🧑🏾‍🎨', trade: 'painter' },
+  { emoji: '👩🏾‍🔧', trade: 'electrician' },
+  { emoji: '👨🏽‍🌾', trade: 'gardener' },
 ];
+const OUTER_WORKERS: OrbitWorker[] = [
+  { emoji: '💂🏽‍♂️', trade: 'security guard' },
+  { emoji: '👩🏾‍⚕️', trade: 'nurse' },
+  { emoji: '👨🏽‍🏭', trade: 'factory worker' },
+  { emoji: '👩🏽‍🏫', trade: 'tutor' },
+  { emoji: '👷🏾‍♀️', trade: 'mason' },
+  { emoji: '👨🏾‍🍳', trade: 'chef' },
+  { emoji: '🧑🏽‍🔧', trade: 'mechanic' },
+  { emoji: '👩🏾‍🌾', trade: 'farm worker' },
+  { emoji: '👨🏽‍⚕️', trade: 'caretaker' },
+  { emoji: '🧑🏾‍🏭', trade: 'welder' },
+];
+
+const ACCESSIBILITY_LABEL = `Many kinds of workers: ${[
+  ...INNER_WORKERS,
+  ...OUTER_WORKERS,
+]
+  .map(w => w.trade)
+  .join(', ')}`;
 
 const MAX_SIZE = 340;
 const SCREEN_PADDING = 48;
 
 type RingProps = {
-  skills: string[];
+  workers: OrbitWorker[];
   stageSize: number;
   radius: number;
   chipSize: number;
@@ -36,7 +57,7 @@ type RingProps = {
 };
 
 function OrbitRing({
-  skills,
+  workers,
   stageSize,
   radius,
   chipSize,
@@ -82,11 +103,11 @@ function OrbitRing({
           { width: radius * 2, height: radius * 2, borderRadius: radius },
         ]}
       />
-      {skills.map((emoji, index) => {
-        const angle = (index / skills.length) * Math.PI * 2;
+      {workers.map((worker, index) => {
+        const angle = (index / workers.length) * Math.PI * 2;
         return (
           <Animated.View
-            key={emoji}
+            key={worker.trade}
             style={[
               styles.chip,
               {
@@ -99,7 +120,7 @@ function OrbitRing({
               },
             ]}
           >
-            <Text style={{ fontSize: chipSize * 0.5 }}>{emoji}</Text>
+            <Text style={{ fontSize: chipSize * 0.58 }}>{worker.emoji}</Text>
           </Animated.View>
         );
       })}
@@ -117,10 +138,10 @@ export function SkillOrbit() {
     <View
       style={[styles.stage, { width: size, height: size }]}
       accessible
-      accessibilityLabel="Many kinds of workers: plumbers, electricians, carpenters, painters, cleaners, drivers, cooks and more"
+      accessibilityLabel={ACCESSIBILITY_LABEL}
     >
       <OrbitRing
-        skills={OUTER_SKILLS}
+        workers={OUTER_WORKERS}
         stageSize={size}
         radius={150 * scale}
         chipSize={46 * scale}
@@ -128,7 +149,7 @@ export function SkillOrbit() {
         reverse
       />
       <OrbitRing
-        skills={INNER_SKILLS}
+        workers={INNER_WORKERS}
         stageSize={size}
         radius={90 * scale}
         chipSize={50 * scale}

@@ -8,9 +8,9 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BackButton, Button, PhoneInput } from '../components';
-import { colors, fonts } from '../theme';
-import { getPhoneError, PHONE_LENGTH } from '../utils/phone';
+import { BackButton, Button, PhoneInput } from '../../components';
+import { colors, fonts } from '../../theme';
+import { getPhoneError, PHONE_LENGTH } from '../../utils/phone';
 
 type Props = {
   onBack: () => void;

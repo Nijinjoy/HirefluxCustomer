@@ -7,14 +7,14 @@ import {
   SearchBar,
   useFloatingTabBarSpace,
   type FilterChip,
-} from '../components';
-import { MOCK_CONVERSATIONS } from '../services/messages';
-import { colors, fonts } from '../theme';
-import type { Conversation } from '../types/conversation';
+} from '../../components';
+import { MOCK_CONVERSATIONS } from '../../services/messages';
+import { colors, fonts } from '../../theme';
+import type { Conversation } from '../../types/conversation';
 import {
   filterConversations,
   type ConversationFilter,
-} from '../utils/conversations';
+} from '../../utils/conversations';
 
 type Props = {
   onOpenChat: (conversation: Conversation) => void;

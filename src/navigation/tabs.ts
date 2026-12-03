@@ -5,8 +5,7 @@ export type TabName = keyof MainTabParamList;
 
 export const MAIN_TABS: readonly FloatingTab<TabName>[] = [
   { key: 'Home', label: 'Home', icon: 'home' },
-  { key: 'Explore', label: 'Explore', icon: 'explore' },
-  { key: 'Bookings', label: 'Bookings', icon: 'bookings' },
+  { key: 'PostJob', label: 'Create job', icon: 'post' },
   { key: 'Messages', label: 'Messages', icon: 'messages' },
   { key: 'Profile', label: 'Profile', icon: 'profile' },
 ];

@@ -1,12 +1,14 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RootNavigator } from './navigation';
-import { UserProvider } from './providers';
+import { AccountProvider, UserProvider } from './providers';
 
 function App() {
   return (
     <SafeAreaProvider>
       <UserProvider>
-        <RootNavigator />
+        <AccountProvider>
+          <RootNavigator />
+        </AccountProvider>
       </UserProvider>
     </SafeAreaProvider>
   );

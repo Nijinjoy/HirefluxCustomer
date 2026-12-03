@@ -11,14 +11,14 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { googleLogo } from '../assets/icons';
-import { Button } from '../components';
+import { googleLogo } from '../../assets/icons';
+import { Button } from '../../components';
 import {
   GoogleSignInNotConfiguredError,
   signInWithGoogle,
-} from '../services/auth';
-import { colors, fonts } from '../theme';
-import { getNameError, NAME_MAX_LENGTH, normalizeName } from '../utils/name';
+} from '../../services/auth';
+import { colors, fonts } from '../../theme';
+import { getNameError, NAME_MAX_LENGTH, normalizeName } from '../../utils/name';
 
 const ERROR_COLOR = '#E5484D';
 

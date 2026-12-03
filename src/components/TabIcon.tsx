@@ -1,11 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-export type TabIconName =
-  | 'home'
-  | 'explore'
-  | 'bookings'
-  | 'messages'
-  | 'profile';
+export type TabIconName = 'home' | 'post' | 'bookings' | 'messages' | 'profile';
 
 type Props = {
   name: TabIconName;
@@ -28,10 +23,11 @@ export function TabIcon({ name, color, size = 24 }: Props) {
       {name === 'home' && (
         <Path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
       )}
-      {name === 'explore' && (
+      {name === 'post' && (
         <>
-          <Circle cx={12} cy={12} r={9} />
-          <Path d="m15.5 8.5-2 5-5 2 2-5z" />
+          <Path d="M13 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5" />
+          <Path d="M8 16h3" />
+          <Path d="M18.5 3.5a2.1 2.1 0 0 1 3 3L14 14l-4 1 1-4z" />
         </>
       )}
       {name === 'bookings' && (

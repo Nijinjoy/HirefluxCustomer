@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { Animated, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { APP_VERSION } from '../config';
-import { colors, fonts, gradients } from '../theme';
+import { APP_VERSION } from '../../config';
+import { colors, fonts, gradients } from '../../theme';
 
 const SPLASH_DURATION_MS = 2000;
 const HIGHLIGHTS = ['Find', 'Hire', 'Done'];

@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useKeyboardVisible } from '../hooks';
 import { colors } from '../theme';
 import { TabIcon, type TabIconName } from './TabIcon';
 
@@ -20,9 +21,13 @@ const BAR_OFFSET = 12;
 const PILL_SIZE = 48;
 const TAB_GAP = 8;
 
+// The bar hides while the keyboard is open, so no space is reserved then.
 export function useFloatingTabBarSpace() {
   const insets = useSafeAreaInsets();
-  return FLOATING_TAB_BAR_HEIGHT + BAR_OFFSET * 2 + insets.bottom;
+  const keyboardVisible = useKeyboardVisible();
+  return keyboardVisible
+    ? BAR_OFFSET
+    : FLOATING_TAB_BAR_HEIGHT + BAR_OFFSET * 2 + insets.bottom;
 }
 
 export function FloatingTabBar<K extends string>({
@@ -31,6 +36,11 @@ export function FloatingTabBar<K extends string>({
   onChange,
 }: Props<K>) {
   const insets = useSafeAreaInsets();
+  // On Android (adjustResize) the bar would otherwise ride up over inputs.
+  const keyboardVisible = useKeyboardVisible();
+  if (keyboardVisible) {
+    return null;
+  }
 
   return (
     <View
